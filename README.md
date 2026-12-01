@@ -185,6 +185,11 @@ const smsClient = new BulkSmsClient({
 
   // Optional base url if needed, default to 'https://bulksmsbd.net/api'
   // bulkSmsBaseApi: 'https://custom.bulksmsbd.net/api'
+
+  // Optional: Override the default API endpoints if needed
+  // oneToOneEndpoint: '/custom/smsapi',
+  // oneToManyEndpoint: '/custom/smsapi',
+  // manyToManyEndpoint: '/custom/smsapimany',
 });
 ```
 
@@ -286,6 +291,10 @@ Creates a new `BulkSmsClient` instance.
   - `bulkSmsApiKey`: `string` (Required) - API Key from the bulksmsbd.net dashboard.
   - `bulkSmsSenderId`: `string` (Required) - Registered Sender ID / Mask.
   - `bulkSmsBaseApi`: `string` (Optional) - Override base API URL. Defaults to `'https://bulksmsbd.net/api'`.
+  - `oneToOneEndpoint`: `/${string}` (Optional) - Override the one-to-one endpoint. Defaults to `'/smsapi'`.
+  - `oneToManyEndpoint`: `/${string}` (Optional) - Override the one-to-many endpoint. Defaults to `'/smsapi'`.
+  - `manyToManyEndpoint`: `/${string}` (Optional) - Override the many-to-many endpoint. Defaults to `'/smsapimany'`.
+  - `balanceEndpoint`: `/${string}` (Optional) - Override the balance check endpoint. Defaults to `'/getBalanceApi'`.
 
 *Throws a `BulkSmsError` with code `1003` if configs are empty or missing `bulkSmsApiKey` / `bulkSmsSenderId`.*
 
@@ -385,9 +394,9 @@ function isPhoneNumber(value: unknown): value is string
 
 The configuration object passed to the constructor `new BulkSmsClient(configs)` is validated strictly to ensure all required API parameters are set:
 
-- It cannot be an empty object (validated using [`isEmptyObject`](https://toolbox-x.nazmul-nhb.dev/docs/guards/misc/object#isemptyobject)).
-- It must contain the keys `bulkSmsApiKey` and `bulkSmsSenderId` (validated using [`isObjectWithKeys`](https://toolbox-x.nazmul-nhb.dev/docs/guards/misc/object#isobjectwithkeys)), and both must be non-empty strings ([`isNonEmptyString`](https://toolbox-x.nazmul-nhb.dev/docs/guards/primitive/composite#isnonemptystring)).
-- If the optional `bulkSmsBaseApi` property is provided, it must also be a non-empty string.
+- It cannot be an empty object (validated using [`isEmptyObject`](https://toolbox-x.vercel.app/docs/guards/misc/object#isemptyobject)).
+- It must contain the keys `bulkSmsApiKey` and `bulkSmsSenderId` (validated using [`isObjectWithKeys`](https://toolbox-x.vercel.app/docs/guards/misc/object#isobjectwithkeys)), and both must be non-empty strings ([`isNonEmptyString`](https://toolbox-x.vercel.app/docs/guards/primitive/composite#isnonemptystring)).
+- If the optional `bulkSmsBaseApi` property is provided, it must also be a non-empty string that is a valid URL ([`isURL`](https://toolbox-x.vercel.app/docs/guards/misc/string-format#isurl)) or default to `'https://bulksmsbd.net/api'`.
 
 Any failure in configuration validation throws a `BulkSmsError` with code `1003`.
 
@@ -400,7 +409,7 @@ Phone numbers must be passed as valid phone number strings. Non-numeric characte
 
 ### Other Strings
 
-Any text input—including configuration keys, message text, and endpoints—is strictly validated to ensure it is of type `string` and is not empty (checked via [`isNonEmptyString`](https://toolbox-x.nazmul-nhb.dev/docs/guards/primitive/composite#isnonemptystring)). Null, undefined, empty strings, or non-string values will trigger input validation failures and throw `BulkSmsError` with code `1003`.
+Any text input—including configuration keys, message text, and endpoints—is strictly validated to ensure it is of type `string` and is not empty (checked via [`isNonEmptyString`](https://toolbox-x.vercel.app/docs/guards/primitive/composite#isnonemptystring)). Null, undefined, empty strings, or non-string values will trigger input validation failures and throw `BulkSmsError` with code `1003`.
 
 ### Message
 
@@ -547,4 +556,4 @@ This package is licensed under the [MIT License](LICENSE).
 
 ---
 
-Built with ❤️ by [**Nazmul Hassan**](https://nazmul-nhb.dev/)
+Built with ❤️ by [**Nazmul Hassan**](https://nazmul-nhb.vercel.app/)

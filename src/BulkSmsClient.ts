@@ -44,6 +44,10 @@ export class BulkSmsClient {
 	readonly #bulkSmsBaseApi: string;
 	readonly #bulkSmsApiKey: string;
 	readonly #bulkSmsSenderId: string;
+	readonly #oneToOneEndpoint: string;
+	readonly #oneToManyEndpoint: string;
+	readonly #manyToManyEndpoint: string;
+	readonly #balanceEndpoint: string;
 
 	/**
 	 * * Create a new instance of {@link BulkSmsClient}
@@ -79,6 +83,11 @@ export class BulkSmsClient {
 
 			this.#bulkSmsApiKey = configs.bulkSmsApiKey;
 			this.#bulkSmsSenderId = configs.bulkSmsSenderId;
+
+			this.#oneToOneEndpoint = configs.oneToOneEndpoint || '/smsapi';
+			this.#oneToManyEndpoint = configs.oneToManyEndpoint || '/smsapi';
+			this.#manyToManyEndpoint = configs.manyToManyEndpoint || '/smsapimany';
+			this.#balanceEndpoint = configs.balanceEndpoint || '/getBalanceApi';
 		} else {
 			throw new BulkSmsError(
 				'Configuration is incomplete for Bulk SMS BD! Please provide bulkSmsApiKey and bulkSmsSenderId!',
@@ -150,24 +159,24 @@ export class BulkSmsClient {
 		try {
 			let smsApiUrl = this.#bulkSmsBaseApi;
 
-			const smsBody = {
+			const smsBody: SmsBody = {
 				api_key: this.#bulkSmsApiKey,
 				senderid: this.#bulkSmsSenderId,
-			} as SmsBody;
+			};
 
 			if (isValidArray(toOrMessages)) {
 				if (isArrayOfType(toOrMessages, isPhoneNumber) && isNonEmptyString(msg)) {
-					smsApiUrl = `${smsApiUrl}/smsapi`;
+					smsApiUrl = `${smsApiUrl}${this.#oneToManyEndpoint}`;
 					smsBody.number = toOrMessages.join(',');
 					smsBody.message = msg;
 				} else if (isArrayOfType(toOrMessages, isMessage)) {
-					smsApiUrl = `${smsApiUrl}/smsapimany`;
+					smsApiUrl = `${smsApiUrl}${this.#manyToManyEndpoint}`;
 					smsBody.messages = toOrMessages;
 				} else {
 					_throwValidationError();
 				}
 			} else if (isPhoneNumber(toOrMessages) && isNonEmptyString(msg)) {
-				smsApiUrl = `${smsApiUrl}/smsapi`;
+				smsApiUrl = `${smsApiUrl}${this.#oneToOneEndpoint}`;
 				smsBody.number = toOrMessages;
 				smsBody.message = msg;
 			} else {
@@ -272,7 +281,7 @@ export class BulkSmsClient {
 	async checkBalance(): Promise<BalanceResponse> {
 		try {
 			const res = await fetch(
-				`${this.#bulkSmsBaseApi}/getBalanceApi?api_key=${this.#bulkSmsApiKey}`
+				`${this.#bulkSmsBaseApi}${this.#balanceEndpoint}?api_key=${this.#bulkSmsApiKey}`
 			);
 
 			const data: $BalanceResponse = await res.json();

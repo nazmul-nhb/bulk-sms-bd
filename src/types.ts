@@ -66,12 +66,6 @@ export interface SmsBody {
 
 export interface BulkSmsBdConfig {
 	/**
-	 * * Optional Base API URL for bulk SMS BD.
-	 * @default 'https://bulksmsbd.net/api'
-	 */
-	bulkSmsBaseApi?: string;
-
-	/**
 	 * * API key for bulk SMS.
 	 * @example 'Bq8LOU3Bu0bOo9pe0rFq'
 	 */
@@ -82,6 +76,36 @@ export interface BulkSmsBdConfig {
 	 * @example '8809648808144'
 	 */
 	bulkSmsSenderId: string;
+
+	/**
+	 * * Optional Base API URL for bulk SMS BD.
+	 * @default 'https://bulksmsbd.net/api'
+	 */
+	bulkSmsBaseApi?: string;
+
+	/**
+	 * * Optional endpoint for sending one-to-one SMS.
+	 * @default '/smsapi'
+	 */
+	oneToOneEndpoint?: `/${string}`;
+
+	/**
+	 * * Optional endpoint for sending one-to-many SMS.
+	 * @default '/smsapi'
+	 */
+	oneToManyEndpoint?: `/${string}`;
+
+	/**
+	 * * Optional endpoint for sending many-to-many SMS.
+	 * @default '/smsapimany'
+	 */
+	manyToManyEndpoint?: `/${string}`;
+
+	/**
+	 * * Optional endpoint for checking balance.
+	 * @default '/getBalanceApi'
+	 */
+	balanceEndpoint?: `/${string}`;
 }
 
 /**

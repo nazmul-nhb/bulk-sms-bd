@@ -667,5 +667,6 @@
 		"শ্রাবণ",
 		"সোমবার",
 		"হেমন্ত"
-	]
+	],
+	"js/ts.tsdk.path": "node_modules/typescript"
 }
